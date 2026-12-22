@@ -1,0 +1,388 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,margin=2.5cm,headheight=22pt]{geometry}
+\usepackage{amsmath}\usepackage{mathptmx}\usepackage[no-math]{fontspec}\setmainfont{TeX Gyre Termes}
+\usepackage[french]{babel}\frenchsetup{StandardItemLabels=true}
+\usepackage[table]{xcolor}\definecolor{bleu}{HTML}{1F4E79}\definecolor{bleuclair}{HTML}{DCE6F1}
+\usepackage{etoolbox,placeins,graphicx,booktabs,longtable,array,float,caption,fancyhdr,titlesec,tocloft,enumitem,setspace,microtype,tikz}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}\renewcommand{\topfraction}{.9}\renewcommand{\bottomfraction}{.8}\renewcommand{\textfraction}{.08}\renewcommand{\floatpagefraction}{.8}\setcounter{topnumber}{3}\setcounter{totalnumber}{5}
+\setlength{\emergencystretch}{3em}\AtBeginEnvironment{table}{\setstretch{1.05}\setlength{\tabcolsep}{4pt}}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Risque de crédit bancaire, accès au crédit et croissance des PME dans l'UEMOA (2014-2025)},pdfauthor={Chancelle Ahomagnon, Ariel Hounkpatin}}
+\onehalfspacing\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\titleformat{\section}{\Large\bfseries\color{bleu}}{\thesection.}{.5em}{}
+\titleformat{\subsection}{\large\bfseries\color{bleu}}{\thesubsection.}{.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{bleu}}{\thesubsubsection.}{.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}\titlespacing*{\subsection}{0pt}{10pt}{4pt}\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
+\setcounter{tocdepth}{2}
+\newcommand{\partie}[1]{\FloatBarrier\clearpage\section{#1}}
+\newcommand{\notion}[1]{\textbf{\color{bleu}#1.}}
+\newcommand{\notionq}[1]{\textbf{\color{bleu}#1}}
+\newcommand{\question}[1]{\begin{center}\begin{minipage}{.86\textwidth}\itshape #1\end{minipage}\end{center}}
+\newcommand{\source}[1]{\par\vspace{3pt}{\footnotesize Source : #1.\par}}
+\captionsetup{labelfont={bf,color=bleu},textfont=bf,font=small,labelsep=colon,skip=5pt}
+\newcommand{\graphe}[4]{\begin{figure}[!htb]\centering\includegraphics[width=\textwidth]{figures/#1}\caption{#2}\label{g:#3}\source{#4}\end{figure}}
+\addto\captionsfrench{\renewcommand{\figurename}{Graphique}\renewcommand{\tablename}{Tableau}\renewcommand{\contentsname}{Table des matières}\renewcommand{\listfigurename}{Liste des graphiques}\renewcommand{\listtablename}{Liste des tableaux}}
+\renewcommand{\cfttoctitlefont}{\Large\bfseries\color{bleu}}\renewcommand{\cftlottitlefont}{\Large\bfseries\color{bleu}}\renewcommand{\cftloftitlefont}{\Large\bfseries\color{bleu}}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrule}{\color{bleu}\hrule height .8pt}
+\fancyhead[L]{\includegraphics[height=15pt]{img/ise.jpg}}\fancyhead[R]{\small\itshape Risque de crédit et croissance des PME dans l’UEMOA (2014-2025)}
+\fancyfoot[C]{\small ENEAM – ISE · Méthodologie de la recherche 2026-2027 \hfill Page \thepage}
+\newcommand{\WB}{enquêtes auprès des entreprises de la Banque mondiale}
+\newcommand{\CB}{Commission Bancaire de l’UMOA}
+\begin{document}
+\begin{titlepage}\centering
+\begin{minipage}{.18\textwidth}\includegraphics[width=2.4cm]{img/eneam.jpg}\end{minipage}\hfill\begin{minipage}{.6\textwidth}\centering\small Réseau des Écoles de Statistique Africaines (RESA)\\ \textbf{École Nationale d’Économie Appliquée et de Management (ENEAM)}\\ Cycle des Ingénieurs Statisticiens Économistes (ISE)\end{minipage}\hfill\begin{minipage}{.18\textwidth}\raggedleft\includegraphics[width=2.8cm]{img/ise.jpg}\end{minipage}
+\vspace{1.4cm}
+
+Projet de Méthodologie de la recherche 2026-2027\par\vspace{.7cm}
+{\color{bleu}\hrule height 1.5pt}\vspace{.5cm}
+{\LARGE\bfseries\color{bleu} Risque de crédit bancaire, accès au crédit et croissance des PME dans l’UEMOA (2014-2025)\par}\vspace{.45cm}
+{\color{bleu}\hrule height 1.5pt}\vspace{.5cm}
+{\large Étude complète\par}{\itshape Une analyse sur données d’enquêtes d’entreprises et bilans bancaires\par}\vspace{.8cm}
+\includegraphics[width=.8\textwidth]{img/couv.jpg}\par\vfill
+\begin{minipage}[t]{.48\textwidth}\textbf{Réalisé par :}\\ AHOMAGNON Chancelle\\ HOUNKPATIN Ariel\end{minipage}\hfill\begin{minipage}[t]{.48\textwidth}\raggedleft\textbf{Sous la supervision de :}\\ Pr Albert HONLONKOU\\ Année académique 2026-2027\end{minipage}
+\end{titlepage}
+\pagenumbering{roman}
+\begingroup\setstretch{1.1}
+\section*{Résumé}\addcontentsline{toc}{section}{Résumé}
+Cette étude analyse l’effet du risque de crédit des systèmes bancaires de l’UEMOA sur l’accès des PME au crédit et, par ce canal, sur leur croissance. Elle met en œuvre le protocole de recherche établi en 2026. Elle associe quatorze vagues des \WB{} (huit pays, 2014-2025) aux ratios de portefeuille publiés par la \CB. Les réponses de 3\,907 entreprises au module crédit et un panel bancaire de huit pays sur quatorze ans complètent ces données.
+
+Les microdonnées étant soumises à autorisation, l’analyse porte sur des groupes d’entreprises et non sur des entreprises isolées. Les estimations reposent sur des méta-régressions à effets aléatoires, un probit sur données groupées, un panel à effets fixes et une analyse de médiation. L’inférence utilise un bootstrap sauvage par grappes, adapté au petit nombre de pays.
+
+Le résultat principal porte sur le renoncement. En moyenne, 54,7~\% des PME sont contraintes, mais elles le sont rarement par un refus : 92,5~\% des entreprises contraintes n’ont pas déposé de demande. Les garanties, les procédures et les taux sont les premières raisons citées. Au total, l’offre explique 63,3~\% des situations sans crédit (IC à 95~\% : 57,3 à 69,2).
+
+Les trois autres hypothèses ne sont pas confirmées par les données. Premièrement, nous n’établissons pas que le risque bancaire accroît la contrainte : l’effet estimé d’un point de taux de dégradation est de $-0{,}44$ point ($p=0{,}230$). Deuxièmement, la contrainte n’est pas associée à une moindre croissance de l’emploi ($p=0{,}954$). Troisièmement, l’effet transitant par la contrainte est proche de zéro.
+
+H1 est donc corroborée selon la définition usuelle, tandis que H2, H3 et H4 ne le sont pas. L’absence de preuve ne vaut pas preuve d’absence : le plan d’observation détecte un effet d’un point avec une probabilité de 59~\% seulement.
+
+\textbf{Mots-clés :} risque de crédit, créances en souffrance, contrainte de crédit, PME, croissance de l’emploi, UEMOA.
+
+\section*{Abstract}
+This study examines whether bank credit risk in the WAEMU restricts SME access to credit and, through that channel, SME growth. It combines fourteen World Bank Enterprise Survey waves (eight countries, 2014-2025) with portfolio ratios published by the regional Banking Commission. We find that 54.7\% of SMEs are credit constrained and that supply-side reasons account for 63.3\% of cases without credit; 92.5\% of constrained firms never applied, mainly because of collateral, procedures and interest rates. We do not find that higher non-performing loan ratios raise the share of constrained SMEs ($-0.44$ point per point, $p=0.230$), nor that constraint lowers employment growth. With only eight countries, statistical power is limited, so these results do not demonstrate the absence of an effect.
+
+\textbf{Keywords:} credit risk, non-performing loans, credit constraints, SMEs, employment growth, WAEMU.\par\endgroup
+\clearpage
+{\setstretch{.95}\setlength{\parskip}{0pt}\setlength{\cftbeforesecskip}{5pt}\tableofcontents}
+\clearpage{\setstretch{1.1}\listoftables\vspace{1cm}\listoffigures}
+\section*{Liste des sigles et abréviations}\addcontentsline{toc}{section}{Liste des sigles et abréviations}
+{\setstretch{1.05}\begin{tabular}{@{}lp{12.3cm}@{}}
+BCEAO & Banque Centrale des États de l’Afrique de l’Ouest\\ CEDEAO & Communauté Économique des États de l’Afrique de l’Ouest\\ FMI & Fonds Monétaire International\\ IC & Intervalle de confiance\\ KHB & Méthode de décomposition de Karlson, Holm et Breen\\ MPME & Micro, Petites et Moyennes Entreprises\\ PIB & Produit Intérieur Brut\\ PME & Petites et Moyennes Entreprises\\ REML & Maximum de vraisemblance restreint\\ UEMOA & Union Économique et Monétaire Ouest-Africaine\\ UMOA & Union Monétaire Ouest-Africaine\\ VIF & Facteur d’inflation de la variance\\ WBES & World Bank Enterprise Surveys (enquêtes auprès des entreprises)\\ WDI & World Development Indicators\end{tabular}}
+\clearpage\pagenumbering{arabic}
+
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+Le risque de crédit bancaire, l’accès au crédit et la croissance des PME forment, dans l’Union Économique et Monétaire Ouest-Africaine (UEMOA), une chaîne décisive pour le développement. Les PME représentent, selon les pays de l’Union, entre 80 et 95~\% des entreprises recensées (BCEAO, s.d.). Elles font pourtant l’objet d’un dispositif public de soutien, adopté en 2015 et lancé en 2018, parce qu’elles accèdent difficilement au financement bancaire (BCEAO, 2022).
+
+L’Union est marquée par un paradoxe. Le crédit au secteur privé a progressé en moyenne de 12~\% par an entre 2010 et 2019 (FMI, 2022a), et les banques ont longtemps détenu des liquidités excédentaires (Doumbia, 2011). Pourtant, les grandes entreprises captaient encore 51~\% des crédits mis en place auprès des entreprises en 2023 (BCEAO, 2024). Dans le même temps, le taux brut de créances en souffrance est revenu d’environ 20~\% au milieu des années 2000 à 9,1~\% à la fin de 2025 (FMI, 2022a ; \CB, 2026).
+
+La théorie du rationnement du crédit (Stiglitz et Weiss, 1981) offre une grille de lecture. Face à un risque élevé et à une information imparfaite, les banques limitent le volume des prêts plutôt que d’augmenter leurs taux, au détriment des emprunteurs les plus opaques. Mais les travaux consacrés aux banques de l’Union divergent sur l’effet du risque de crédit (Ouedraogo, 2017 ; Diouf et Mbengue, 2025), et ceux que nous avons consultés ne suivent pas cet effet jusqu’à la croissance des entreprises.
+
+L’objectif de cette étude est d’analyser l’effet du risque de crédit des systèmes bancaires de l’UEMOA sur l’accès des PME au crédit et, par ce canal, sur leur croissance, entre 2014 et 2025. Nous travaillons sur ce lien parce que nous voudrions savoir si la fragilité des banques explique la contrainte des PME, afin d’aider les autorités à arbitrer entre la réduction du risque bancaire et le développement de financements alternatifs.
+
+L’étude prolonge le protocole de recherche que nous avons établi en 2026. Elle en reprend le cadre théorique, vérifie ses affirmations de départ, construit la base de données, estime les modèles et discute les résultats. Elle s’organise en cinq parties : le cadre théorique, le contexte et la vérification des faits, la méthodologie, les résultats, puis la discussion.
+
+\partie{Cadre théorique}
+\subsection{Motivation de la recherche}
+\input{tex/s11}
+\subsection{Problématique de la recherche}
+\input{tex/s12}
+\subsection{Questions, objectifs et hypothèses}
+La question centrale se décompose en quatre questions spécifiques. À chacune correspondent un objectif, une hypothèse et un test (tableau~\ref{t:qoh}).
+
+
+\begin{table}[!htb]\centering\footnotesize\caption{Correspondance entre questions, objectifs, hypothèses et tests}\label{t:qoh}
+\begin{tabular}{L{3.6cm}p{3.6cm}p{4cm}p{3.6cm}}\toprule\rowcolor{bleuclair}\textbf{Question}&\textbf{Objectif}&\textbf{Hypothèse}&\textbf{Test}\\\midrule
+Q1. Quelle part des situations sans crédit relève de l’offre plutôt que de l’absence de besoin ?&O1. Décrire la répartition des PME face au crédit.&H1. Parmi les PME sans crédit, la majorité l’est du fait des conditions de l’offre.&Part de l’offre supérieure à 50~\%, test unilatéral.\\\addlinespace
+Q2. Quel est l’effet du risque bancaire sur la probabilité qu’une PME soit contrainte ?&O2. Estimer l’effet du taux de créances en souffrance.&H2. Un risque de crédit plus élevé accroît la probabilité de contrainte.&$\beta>0$ dans l’équation (4).\\\addlinespace
+Q3. Quel est l’effet de la contrainte sur la croissance de l’emploi ?&O3. Estimer l’effet de la contrainte.&H3. La contrainte réduit la croissance de l’emploi des PME.&$\theta<0$ dans l’équation (5).\\\addlinespace
+Q4. Quelle part de l’effet du risque transite par la contrainte ?&O4. Décomposer l’effet total.&H4. L’effet du risque passe majoritairement par la contrainte.&Part indirecte supérieure à 50~\%.\\\bottomrule\end{tabular}\source{Auteurs}\end{table}
+
+
+H1 est descriptive, H2 et H3 sont causales et directionnelles, H4 porte sur un mécanisme. La formulation de H1 a été modifiée par rapport au protocole. Celui-ci énonçait que « les contraintes de crédit des PME relèvent majoritairement de l’offre bancaire ». Or, dans la typologie de Kuntchev et al. (2013), une entreprise sans besoin n’est jamais classée comme contrainte. L’énoncé initial était donc vrai en partie par construction, ce qui le rendait difficilement réfutable. La nouvelle formulation compare deux groupes que les données distinguent : les PME sans crédit pour des raisons d’offre et celles qui n’en ont pas besoin.
+\subsection{Revue de littérature}
+{\renewcommand{\subsection}[1]{\subsubsection{#1}}\input{tex/s15}}
+
+
+
+\partie{Contexte et vérification des affirmations de départ}
+Un protocole fixe des constats avant l’analyse. Cette partie les confronte aux sources d’origine, puis situe l’Union dans le temps et dans l’espace. Elle précède l’estimation, car un diagnostic inexact orienterait mal la question.
+\subsection{Vérification des faits du protocole}
+Nous avons relu dix-sept affirmations du protocole à partir des documents d’origine. La plupart sont confirmées ; sept appelaient une correction, une nuance ou un élargissement (tableau~\ref{t:verif}).
+
+{\footnotesize\setstretch{1.05}\setlength{\tabcolsep}{4pt}\begin{longtable}{L{5.2cm}p{1.8cm}p{8.1cm}}
+\caption{Vérification des affirmations du protocole}\label{t:verif}\\\toprule\rowcolor{bleuclair}\textbf{Affirmation}&\textbf{Verdict}&\textbf{Constat}\\\midrule\endfirsthead\toprule\rowcolor{bleuclair}\textbf{Affirmation}&\textbf{Verdict}&\textbf{Constat}\\\midrule\endhead\bottomrule\endfoot
+PME : 80 à 95~\% des entreprises recensées&Confirmé&BCEAO, présentation du dispositif et foire aux questions.\\\addlinespace
+Dispositif PME adopté le 29 septembre 2015, lancé en 2018&Confirmé&BCEAO ; lancement par pays du 30 juillet au 3 août 2018.\\\addlinespace
+Crédit au secteur privé : +12~\% par an, 2010-2019&Confirmé&FMI. Notre panel donne une hausse de même ordre pour les crédits bancaires de 2012 à 2019 (13,6~\% par an).\\\addlinespace
+Titres publics : de 7,1~\% (2004) à 31~\% (2020) des actifs&Confirmé&FMI.\\\addlinespace
+Taux brut « supérieur à 20~\% » au milieu des années 2000&Nuancé&Le FMI donne 20~\% en 2006 ; la Commission Bancaire donne 18,9~\% en 2007 et 18,3~\% en 2008.\\\addlinespace
+Fin 2025 : 9,1~\%, 4,0~\% et 58,9~\% ; crédits de 38\,731,6 milliards&Confirmé&Rapport annuel 2025, annexe II.1.2.\\\addlinespace
+MPME : 51~\% des crédits aux entreprises en 2022, 49~\% en 2023&Confirmé&BCEAO, rapports sur les conditions de banque.\\\addlinespace
+Bénin : 38,2~\% citent le financement comme premier obstacle&Nuancé&Proportion non pondérée (139 entreprises sur 364). La valeur pondérée est de 41,9~\%. Le premier rang est confirmé.\\\addlinespace
+Bénin : 13~\% sans besoin, « les autres » citant procédures, coût ou garanties&Corrigé&33 entreprises sur 253 sans besoin, mais 65 citent « une autre raison ».\\\addlinespace
+Sénégal : moins de 18~\% des PME ont accès au crédit&Confirmé&Seck (2021). Les initiales de l’auteur étaient inversées dans la bibliographie.\\\addlinespace
+Règles de déclassement (90 et 180 jours ; 20, 50 et 100~\%)&Confirmé&Instruction n° 026-11-2016, articles 8, 13 et 16. La contagion (article 11) exclut la clientèle de détail.\\\addlinespace
+Ouedraogo (2017) : effet faible et positif&Confirmé&Coefficient de 0,045, significatif à 1~\%, 364 observations, 2000-2013.\\\addlinespace
+Diouf et Mbengue (2025) : effet négatif&Confirmé&66 banques, 2005-2021.\\\addlinespace
+Accornero et al. (2017) : aucun effet causal&Nuancé&Vrai pour le niveau des créances en souffrance. Un choc soudain peut toutefois réduire l’offre.\\\addlinespace
+Les autorités régionales encouragent l’affacturage et le crédit-bail&Corrigé&La source citée est une tribune signée par un expert, non une position officielle.\\\addlinespace
+Rapports du FMI « n° 22/4 » et « n° 22/7 »&Corrigé&Numéros des fichiers. Les rapports portent les numéros 22/279 et 22/309.\\\addlinespace
+Vagues d’enquête disponibles de 2016 à 2024&Élargi&Quatorze vagues comparables existent, de 2014 à 2025, pour les huit pays.\\
+\end{longtable}\vspace{-6pt}\source{Auteurs, à partir des documents cités}}
+
+Ces corrections ne modifient pas la question de recherche. Elles changent en revanche trois éléments du plan : la période, élargie à 2014-2025 ; la formulation de H1 ; et le traitement des réponses « autre raison », trop nombreuses au Bénin pour être ignorées.
+\subsection{Du monde à l’Union : l’accès des PME au crédit}
+Dans les pays en développement, les PME sont plus souvent contraintes que les grandes entreprises (Kuntchev et al., 2013). L’Afrique subsaharienne se distingue par un usage du crédit plus faible, surtout parmi les petites et jeunes entreprises (Beck et Cull, 2014). L’Union partage ces traits, avec une particularité : ses huit pays ont la même banque centrale, le même superviseur et les mêmes règles de classement des créances. Les taux de dégradation y sont donc comparables, ce qui est rarement le cas entre pays.
+\subsection{Quatorze ans de risque bancaire dans l’Union}
+Le taux brut de dégradation de l’Union a reculé de 16,6~\% en 2012 à 8,8~\% en 2022, avant de se stabiliser autour de 9~\%. Cette moyenne cache des trajectoires opposées (graphique~\ref{g:npl}). Au Bénin, le taux est tombé de 22,2~\% en 2015 à 4,1~\% en 2025. Au Niger, il est passé de 11,5~\% en 2016 à 28,6~\% en 2024. La Guinée-Bissau a connu un pic de 42,4~\% en 2014, suivi d’une chute à 6,9~\% l’année suivante. Une telle chute traduit un assainissement comptable plus qu’une guérison des emprunteurs.
+
+\graphe{g1_npl_pays.png}{Taux brut de dégradation du portefeuille par pays, 2012-2025}{npl}{Auteurs, à partir des rapports annuels de la \CB}
+
+Pendant cette période, la structure des emplois bancaires s’est transformée (graphique~\ref{g:bq}). La part des crédits dans les emplois nets est passée de 67,7~\% en 2012 à 55,2~\% en 2025. Celle des titres de placement est passée de 19,5~\% à 25,8~\%. Les banques prêtent donc davantage en volume, mais consacrent une part plus faible de leurs ressources au crédit alors même que leur portefeuille s’améliore. Ce constat affaiblit déjà l’idée que le risque réalisé serait le seul déterminant de l’offre.
+
+\graphe{g2_banques.png}{Emplois et qualité du portefeuille des banques de l’Union, 2012-2025}{bq}{Auteurs, à partir des rapports annuels de la \CB}
+
+
+\partie{Méthodologie de la recherche}
+\subsection{Stratégie de recherche et unité d’analyse}
+La stratégie est quantitative et explicative. L’unité d’analyse est la PME formelle de 5 à 99 salariés. Le protocole prévoyait d’exploiter les microdonnées des enquêtes. Leur accès exige une inscription et l’accord de la Banque mondiale, qui n’ont pas été obtenus dans le délai de cette étude. Nous utilisons donc les données que la Banque publie librement, et dont chaque chiffre peut être vérifié par un tiers.
+
+L’unité d’observation est par conséquent un \emph{groupe} d’entreprises : les petites entreprises du Bénin en 2024, par exemple. Ce choix a un coût. Une relation observée entre groupes ne se transpose pas automatiquement aux entreprises qui les composent : c’est l’erreur écologique. Deux précautions la limitent. Les cellules sont définies à l’intérieur des pays, par taille ou par secteur. Le modèle de H2 est aussi estimé sur les réponses de 3\,907 entreprises. Pour H2, la difficulté est moindre, puisque la variable explicative, le taux de dégradation, est par nature commune à toutes les entreprises d’un pays.
+\subsection{Sources et construction de la base}
+La base réunit quatre ensembles (tableau~\ref{t:sources}).
+
+\begin{table}[!htb]\centering\footnotesize\caption{Ensembles de données construits pour l’étude}\label{t:sources}\begin{tabular}{L{3.6cm}p{5.6cm}p{5.4cm}}\toprule\rowcolor{bleuclair}\textbf{Ensemble}&\textbf{Contenu}&\textbf{Usage}\\\midrule
+Cellules d’enquête&14 vagues, 8 pays, estimations pondérées par taille et par secteur, avec erreurs-types&H1 à H4\\\addlinespace
+Effectifs de réponses&12 vagues, 7 pays, 4\,134 entreprises interrogées, dont 3\,907 classables&H1 (raisons), H2 (probit)\\\addlinespace
+Panel bancaire&8 pays, 2012-2025, 19 indicateurs extraits de six rapports annuels&Variable de risque ; test du mécanisme\\\addlinespace
+Échantillon international&Mêmes enquêtes, pays à revenu faible et intermédiaire, 2013-2025&Comparaison et puissance\\\bottomrule\end{tabular}\source{Auteurs}\end{table}
+
+\notion{Les enquêtes auprès des entreprises} Elles interrogent un échantillon aléatoire du secteur privé formel, stratifié par taille, secteur et région. Les estimations publiées appliquent les poids de sondage. Elles sont représentatives des entreprises formelles d’au moins cinq salariés ; elles ne disent rien des entreprises informelles. Le statut de contrainte n’est calculé que pour les enquêtes postérieures à 2013, ce qui fixe le début de la période.
+
+\notion{Les effectifs de réponses} Le catalogue de microdonnées publie, pour chaque question, le nombre exact d’entreprises par modalité. Nous en avons tiré les raisons de ne pas demander de crédit et l’issue des demandes. Ces effectifs ne sont pas pondérés. Ils manquent pour la Guinée-Bissau (2025) et le Niger (2025).
+
+\notion{Le panel bancaire} Les taux et les montants proviennent des annexes statistiques des rapports annuels de la \CB. Chaque rapport couvre trois exercices. La dernière valeur publiée est retenue ; la première sert de contrôle de robustesse. Les croissances sont calculées à l’intérieur d’un même rapport, sauf pour 2015 et 2018, où deux rapports sont raccordés.
+
+\notion{Contrôles de qualité} Trois contrôles ont été appliqués. La somme des huit pays retrouve le total de l’Union, à moins de 0,2~\% près, pour chaque poste et chaque année. Les effectifs par vague concordent avec les totaux publiés pour les douze enquêtes. Les proportions nulles ont reçu une erreur-type binomiale lissée, afin de ne pas leur donner un poids infini.
+
+\input{tex/t_vagues}
+
+\subsection{Opérationnalisation des variables}
+Chaque concept du cadre théorique est ramené à un indicateur mesurable. Un indicateur est valide s’il mesure bien le concept, et fidèle s’il donne le même résultat dans les mêmes conditions. Le tableau~\ref{t:var} précise les limites de chacun. La plus importante concerne le risque bancaire, connu au niveau du pays et non de la banque de l’entreprise.
+
+\begin{table}[!htb]\centering\footnotesize\caption{Des concepts aux indicateurs}\label{t:var}\begin{tabular}{L{3cm}p{6.2cm}p{5.4cm}}\toprule\rowcolor{bleuclair}\textbf{Concept}&\textbf{Indicateur}&\textbf{Validité et limites}\\\midrule
+Contrainte de crédit&Part des PME partiellement ou totalement contraintes&Fondée sur des faits (demande, issue, raison) et non sur une opinion ; inclut « autre raison »\\\addlinespace
+Contrainte d’offre&Contraintes rapportées aux contraintes plus sans besoin&Dépend du classement des raisons ; cinq définitions testées\\\addlinespace
+Risque bancaire&Taux brut de dégradation, année précédant l’enquête&Règles communes à l’Union ; mesure nationale, sensible aux radiations\\\addlinespace
+Croissance des PME&Croissance annuelle moyenne de l’emploi permanent sur trois ans&Moins sensible à l’inflation que les ventes ; exclut les entreprises disparues\\\addlinespace
+Conjoncture&Croissance du PIB réel et inflation, année précédente&Comparables entre pays (WDI)\\\addlinespace
+Taille&Petite (5-19), moyenne (20-99)&Critère d’effectif, différent du critère de chiffre d’affaires de la BCEAO\\\bottomrule\end{tabular}\source{Auteurs}\end{table}
+
+\subsection{Modèle théorique}
+La formalisation s’appuie sur la théorie du rationnement du crédit (Stiglitz et Weiss, 1981), enrichie par celle du canal du crédit bancaire (Holmström et Tirole, 1997).
+
+\notion{La décision d’octroi de la banque} Une banque du pays $c$ accorde le crédit à la PME $i$ si le rendement attendu du prêt couvre le coût de ses ressources :
+\begin{equation}p_i(1+r)\geq 1+\rho(N_c),\qquad \rho'(N_c)>0\end{equation}
+où $p_i$ est la probabilité de remboursement perçue, $r$ le taux d’intérêt et $\rho(N_c)$ le coût d’opportunité des fonds. Ce coût croît avec le taux de créances en souffrance $N_c$ : les créances dégradées imposent des provisions, réduisent les fonds propres et accroissent la prudence de la banque.
+
+En information asymétrique, le taux ne peut dépasser un niveau $r^{*}$ au-delà duquel le rendement attendu diminue. La PME est rationnée lorsque $p(X_i)(1+r^{*})<1+\rho(N_c)$, ce que nous écrivons sous la forme d’une variable latente :
+\begin{equation}C_i^{*}=\alpha+\beta N_c-\gamma'X_i+\varepsilon_i,\qquad C_i=\mathbf{1}\{C_i^{*}>0\}\end{equation}
+Le modèle prédit $\beta>0$ (H2).
+
+\notion{La croissance de l’entreprise} La PME produit selon $Y_i=A_iK_i^{a}L_i^{1-a}$. Lorsqu’elle est contrainte, son capital est limité, $K_i\leq\bar K_i$. La complémentarité entre capital et travail réduit alors sa demande de travail :
+\begin{equation}g_i=\delta+\theta C_i+\lambda N_c+\pi'X_i+u_i\end{equation}
+avec $\theta<0$ (H3). L’effet total du risque se décompose en un effet indirect $\beta\theta$ et un effet direct $\lambda$ ; H4 postule que le premier l’emporte.
+\subsection{Modèle empirique}
+L’estimation suit quatre étapes, une par hypothèse. Un test complémentaire porte sur le comportement des banques.
+\subsubsection{La nature de la contrainte (H1)}
+Pour chaque cellule, la part de l’offre est le rapport entre la part d’entreprises contraintes et la somme des entreprises contraintes et sans besoin. Ces parts sont agrégées par une méta-analyse à effets aléatoires, avec l’intervalle de Hartung et Knapp (2001). H1 est testée au niveau de la vague par un test de Student unilatéral contre 50~\%. Cinq définitions de la contrainte d’offre sont comparées, de la plus large à la plus stricte.
+\subsubsection{Le risque bancaire et la contrainte (H2)}
+Le modèle de référence est une méta-régression sur les 28 cellules pays, vague et taille :
+\begin{equation}C_{sct}=\alpha+\beta N_{c,t-1}+\gamma\,\mathit{Moyenne}_s+\kappa'Z_{c,t-1}+\nu_{sct}+e_{sct}\end{equation}
+où $s$ désigne la taille, $Z$ la conjoncture, $e$ l’erreur d’échantillonnage, de variance connue, et $\nu$ l’hétérogénéité entre cellules, estimée par maximum de vraisemblance restreint. Un probit est aussi estimé sur 3\,907 entreprises. Comme ses variables explicatives sont communes aux entreprises d’une vague, sa vraisemblance sur données groupées est exactement celle du probit individuel prévu par le protocole, sans les caractéristiques individuelles.
+\subsubsection{La contrainte et la croissance (H3)}
+La croissance de l’emploi est expliquée par la part d’entreprises contraintes :
+\begin{equation}g_{sct}=\delta+\theta C_{sct}+\lambda N_{c,t-1}+\pi\,\mathit{Moyenne}_s+\kappa'Z_{c,t-1}+\eta_{sct}\end{equation}
+Une variante introduit des effets fixes de vague : seules sont alors comparées des entreprises du même pays, la même année. La contrainte peut être endogène, car une entreprise en déclin croît moins et se voit plus facilement refuser un crédit. Nous transposons l’instrument du protocole : la contrainte moyenne des autres secteurs de la même vague.
+\subsubsection{La décomposition de l’effet (H4)}
+Au niveau des cellules, la contrainte est une proportion continue. Le problème d’échelle qui justifiait la méthode KHB ne se pose plus, et le produit des coefficients mesure l’effet indirect. Les intervalles sont obtenus par bootstrap par grappes. L’analyse de sensibilité d’Imai, Keele et Tingley (2010) évalue le rôle d’un facteur omis.
+\subsubsection{Un test complémentaire du mécanisme bancaire}
+La théorie suppose que les créances en souffrance freinent l’offre des banques. Le panel bancaire permet de tester directement ce maillon :
+\begin{equation}\Delta\ln L_{ct}=\mu_c+\tau_t+\phi N_{c,t-1}+\psi'W_{c,t-1}+\epsilon_{ct}\end{equation}
+où $L$ est l’encours des crédits et $W$ réunit la croissance du PIB, l’inflation et la croissance des dépôts. Le mécanisme implique $\phi<0$.
+\subsubsection{Inférence et conditions d’utilisation}
+Le risque bancaire ne varie qu’entre pays et années. Les erreurs-types sont donc regroupées par pays. Avec huit grappes, les tests usuels rejettent trop souvent l’hypothèse nulle. Les probabilités critiques proviennent d’un bootstrap sauvage à poids de Webb, qui impose l’hypothèse nulle (Cameron, Gelbach et Miller, 2008 ; Webb, 2023). Un test de permutation, l’exclusion successive de chaque pays, une correction de Holm et une courbe de 432 spécifications complètent l’inférence. Les conditions des modèles linéaires sont vérifiées : multicolinéarité, forme fonctionnelle, variance, normalité et observations influentes.
+\subsubsection{Écarts par rapport au protocole}
+
+\begin{table}[!htb]\centering\footnotesize\caption{Méthodes prévues et méthodes appliquées}\label{t:ecarts}\begin{tabular}{L{4.4cm}p{5cm}p{5.2cm}}\toprule\rowcolor{bleuclair}\textbf{Prévu}&\textbf{Appliqué}&\textbf{Conséquence}\\\midrule
+Microdonnées pondérées&Cellules pondérées et effectifs publiés&Pas de contrôle individuel (âge, opacité, dirigeant)\\\addlinespace
+Probit avec effets fixes sectoriels&Méta-régression et probit groupé&Effets sectoriels estimés séparément\\\addlinespace
+Appariement sur score de propension&Effets fixes de vague entre tailles et secteurs&Sélection individuelle non corrigée\\\addlinespace
+Instrument par secteur et pays&Même instrument, par cellule sectorielle&Instrument faible, résultat indicatif\\\addlinespace
+Méthode KHB&Produit des coefficients, bootstrap&Équivalent pour une variable continue\\\addlinespace
+Non prévu&Panel bancaire, échantillon international, puissance&Test du mécanisme et portée des résultats nuls\\\bottomrule\end{tabular}\source{Auteurs}\end{table}
+
+
+\partie{Résultats}
+\subsection{La situation des PME face au crédit}
+En moyenne sur les quatorze vagues, 54,7~\% des PME sont contraintes et 29,9~\% déclarent ne pas avoir besoin de crédit. Près de 91~\% possèdent un compte bancaire, mais 24,1~\% seulement ont un prêt ou une ligne de crédit. L’exclusion porte donc sur le crédit, et non sur la banque.
+
+\input{tex/t_taille}
+
+La taille est le clivage le plus net. À pays et année identiques, la part d’entreprises contraintes est supérieure de 14,6 points chez les petites par rapport aux moyennes (IC : 7,8 à 21,4), puis de 16,6 points chez les moyennes par rapport aux grandes (IC : 5,0 à 28,2). L’écart entre l’industrie et les services est faible et non significatif (3,5 points ; IC : $-2{,}8$ à 9,8).
+
+\graphe{g3_situation.png}{Situation des entreprises face au crédit, par vague}{sit}{Auteurs, à partir des \WB. Le nombre indiqué est la part totale d’entreprises contraintes. Toutes tailles, estimations pondérées}
+
+\subsection{H1 : l’offre explique la majorité des situations sans crédit}
+Parmi les PME sans crédit, la part de l’offre atteint 63,3~\% en moyenne des vagues (IC : 57,3 à 69,2). Elle est significativement supérieure à 50~\% ($t=4{,}82$ ; $p<0{,}001$), y compris après correction de Holm. Elle dépasse 50~\% dans douze vagues sur quatorze pour les PME.
+
+\graphe{g5_offre.png}{Part de l’offre parmi les entreprises non servies}{offre}{Auteurs, à partir des \WB. Par vague : toutes tailles ; losange : moyenne des vagues pour les PME. Intervalles à 95~\%}
+
+Ce résultat dépend de ce que l’on range sous le mot « offre » (tableau~\ref{t:h1}). Avec la définition de la Banque mondiale, la part est de 63,9~\% sur les effectifs individuels. Elle tombe à 52,5~\%, et n’est plus distincte de la moitié, si les « autres raisons » sont comptées du côté de la demande. Elle n’est que de 25,9~\% si l’on ne retient que le rationnement en quantité.
+
+\input{tex/t_h1}
+
+La contrainte passe d’abord par le renoncement. Parmi les entreprises contraintes, 92,5~\% n’ont pas déposé de demande (IC : 88,9 à 94,7). Sur les 684 demandes instruites, 23,7~\% ont été refusées en tout ou partie. Les raisons du renoncement sont dispersées (graphique~\ref{g:rais}) : garanties (16,0~\%), procédures (14,5~\%) et taux d’intérêt (13,4~\%) dominent, tandis que l’anticipation d’un refus reste rare (3,6~\%). Leur répartition varie selon les vagues ($\chi^2=425{,}9$ ; 66 degrés de liberté ; $p<0{,}001$), avec une intensité modérée ($V$ de Cramér : 0,15).
+
+\graphe{g4_raisons.png}{Raison principale de ne pas demander de crédit (3\,223 entreprises)}{rais}{Auteurs, à partir des \WB, douze vagues, effectifs non pondérés}
+
+\subsection{H2 : pas d’effet établi du risque bancaire sur la contrainte}
+Une hausse d’un point du taux de dégradation est associée à une baisse de 0,44 point de la part de PME contraintes (IC : $-1{,}14$ à 0,26 ; $p=0{,}230$). Le signe est contraire à celui de H2 et l’effet n’est pas significatif. Avec les effets fixes pays, il est proche de zéro ($-0{,}19$ ; $p=0{,}799$). Le test de permutation conduit à la même conclusion ($p=0{,}214$).
+
+\input{tex/t_h2}
+
+Deux pays illustrent ce résultat. Le Bénin de 2024 combine le taux de dégradation le plus bas de l’échantillon (4,6~\%) et la contrainte la plus forte (75,7~\%). Le Niger de 2025 présente la situation inverse : 28,6~\% et 48,5~\%. Entre deux vagues d’un même pays, les variations du risque et de la contrainte ne sont pas corrélées ($r=-0{,}31$ ; $p=0{,}544$ ; six pays).
+
+\graphe{g6_h2.png}{Risque bancaire et contrainte de crédit des PME}{h2}{Auteurs, à partir des \WB{} et de la \CB. Barres : intervalles à 95~\%}
+
+Le probit sur 3\,907 entreprises confirme ce constat (tableau~\ref{t:probit}). L’effet marginal est négatif dans tous les modèles de contrainte. L’ajout d’une indicatrice de période le réduit de moitié.
+
+\input{tex/t_probit}
+
+\notion{Résultats exploratoires} Pour les moyennes entreprises seules, l’effet est négatif ($-1{,}19$ ; $p=0{,}034$). Pour les demandes récentes, un taux plus élevé va de pair avec davantage de rejets ($+0{,}64$ ; $p=0{,}012$). Ce dernier résultat va dans le sens de la théorie, mais il ne concerne que la minorité d’entreprises qui demandent un crédit. Ces deux résultats proviennent d’une dizaine de tests supplémentaires et ne résisteraient pas à une correction de Holm ; ils sont des pistes, non des conclusions.
+
+\notion{Robustesse} Sur 432 spécifications, l’effet médian est de $-0{,}30$. Il est positif dans 38~\% des cas (graphique~\ref{g:spec}). Les coefficients significatifs sont deux fois plus souvent négatifs (85) que positifs (43), selon un test de Student qui rejette trop facilement avec huit pays. L’exclusion de chaque pays laisse l’effet négatif et non significatif au seuil de 5~\% (annexe~C). Le Bénin pèse toutefois sur l’estimation : sans lui, l’effet est de $-0{,}03$.
+
+\graphe{g7_specifications.png}{Effet du risque bancaire selon 432 spécifications}{spec}{Auteurs. Combinaisons de trois variables expliquées, quatre mesures du risque, trois jeux de contrôles, effets fixes pays, pondération et exclusions. Intervalles tronqués à $\pm4$}
+
+\notionq{Que peut détecter ce plan d’observation ?} Un effet nul estimé n’a de sens que si un effet réel avait pu être détecté. Les simulations du tableau~\ref{t:puiss} montrent que le plan détecte presque toujours un effet de deux points, mais seulement 59 fois sur 100 un effet d’un point. Un effet positif modeste reste donc possible. L’intervalle du modèle de référence écarte un effet supérieur à 0,26 point par point de taux ; avec les effets fixes pays, cette borne monte à 0,70.
+
+\input{tex/t_puiss}
+
+\notionq{Et ailleurs dans le monde ?} Hors de l’Union, la relation est positive (tableau~\ref{t:inter}) : environ 0,5 point de contrainte par point de créances en souffrance. Elle n’est pas significative selon le bootstrap une fois la conjoncture et le niveau de développement contrôlés ($p=0{,}118$). L’écart de pente entre l’Union et les autres pays est en revanche net ($-1{,}20$ ; $p=0{,}015$). Ce qui vaut en moyenne ailleurs ne se retrouve donc pas dans l’Union.
+
+\input{tex/t_inter}
+
+\subsection{Le mécanisme bancaire à l’épreuve}
+Si les créances en souffrance freinaient l’offre, le crédit devrait ralentir l’année suivante dans les pays touchés. Sur les huit pays, ce n’est pas ce que montrent les bilans : l’effet est de $+0{,}28$ point et n’est pas significatif ($p=0{,}854$).
+
+\input{tex/t_panel}
+
+Ce résultat moyen repose sur un cas particulier. La Guinée-Bissau représente moins de 1~\% du crédit de l’Union, mais fournit trois des six observations les plus influentes : son crédit a augmenté de près de moitié en 2015, juste après un taux de 42,4~\%. Sans elle, l’effet devient négatif : un point de taux supplémentaire est associé à un crédit plus lent de 0,55 point ($p=0{,}050$), ce qui rejoint Diouf et Mbengue (2025).
+
+\graphe{g9_panel.png}{Risque bancaire et croissance du crédit selon la spécification}{panel}{Auteurs, à partir des rapports annuels de la \CB. Intervalles à 95~\%}
+
+Cette association ne peut pourtant pas être lue comme un effet du risque sur l’offre. Le taux de l’année \emph{suivante} est lié à la croissance du crédit avec la même force ($-0{,}59$). Or un événement futur ne peut pas causer le crédit d’aujourd’hui. Le crédit et le risque réagissent donc vraisemblablement à une même conjoncture, ou bien un crédit plus lent réduit le dénominateur du taux. De plus, l’exclusion de la Guinée-Bissau a été décidée après examen des données, ce qui affaiblit la portée du test.
+\subsection{H3 : pas d’effet établi de la contrainte sur la croissance de l’emploi}
+L’emploi des PME a progressé de 6,3~\% par an en moyenne (IC : 4,8 à 7,7). Cette croissance ne varie pas avec la part d’entreprises contraintes (graphique~\ref{g:h3}) : l’effet d’un point de contrainte est de $-0{,}004$ point ($p=0{,}954$).
+
+\graphe{g8_h3.png}{Contrainte de crédit et croissance de l’emploi des PME}{h3}{Auteurs, à partir des \WB. Barres : intervalles à 95~\%}
+
+
+\input{tex/t_h3}
+
+Le signe est négatif lorsque la comparaison se limite aux tailles d’un même pays la même année ($-0{,}080$), sans être significatif ($p=0{,}430$). L’investissement et les ventes ne réagissent pas davantage. L’échantillon international, beaucoup plus grand, donne un effet voisin de zéro ($-0{,}009$ ; IC : $-0{,}054$ à 0,036). À cette précision, dix points de contrainte supplémentaires retireraient au plus un demi-point de croissance annuelle.
+
+\notion{Variable instrumentale} La contrainte des autres secteurs prédit celle du secteur étudié (0,52), mais l’instrument est faible : la statistique $F$ est de 6,7, sous le seuil usuel de 10. L’estimation obtenue est de $+0{,}12$ et la forme réduite n’est pas significative ($p=0{,}356$). La condition d’exclusion est en outre fragile, car un choc national touche tous les secteurs à la fois. Cette estimation ne permet donc pas de conclure.
+\subsection{H4 : un canal indirect proche de zéro}
+L’effet indirect du risque bancaire, par la contrainte de crédit, est de 0,001 point (IC : $-0{,}09$ à 0,16). L’effet total est lui-même incertain. Le rapport entre les deux n’a donc pas de sens statistique, comme le montre son intervalle (tableau~\ref{t:h4}). H4 supposait un effet total à décomposer ; cette condition n’est pas remplie.
+
+\input{tex/t_h4}
+
+L’analyse de sensibilité montre que la conclusion est fragile (graphique~\ref{g:sens}). Une corrélation de $-0{,}01$ entre les erreurs des deux équations suffit à annuler l’effet indirect estimé. Même avec une corrélation forte, de 0,5 en valeur absolue, cet effet resterait inférieur à 0,1 point.
+
+\graphe{g10_sensibilite.png}{Sensibilité de l’effet indirect à un facteur omis}{sens}{Auteurs, d’après Imai, Keele et Tingley (2010)}
+
+\subsection{Vérification des hypothèses des modèles}
+Les conditions des modèles linéaires sont acceptables (tableau~\ref{t:diag}). Aucune multicolinéarité préoccupante n’apparaît. Les tests ne rejettent ni la forme linéaire, ni l’homoscédasticité, ni la normalité. Avec 28 cellules, ces tests sont toutefois peu puissants : ne pas rejeter une condition ne la démontre pas. L’indépendance des observations est fausse par construction, ce qui justifie l’inférence par grappes.
+
+\input{tex/t_diag}
+
+Pour le panel bancaire, le test de Mundlak impose les effets fixes. Une dépendance entre pays subsiste dans les résidus. Les erreurs-types de Driscoll et Kraay (1998), qui en tiennent compte, laissent la conclusion inchangée (tableau~\ref{t:pdiag}).
+
+\input{tex/t_pdiag}
+
+\FloatBarrier\subsection{Bilan des hypothèses}
+
+\begin{table}[!htb]\centering\footnotesize\caption{Synthèse des tests}\label{t:bilan}\begin{tabular}{L{4.3cm}p{4.4cm}rrL{3.2cm}}\toprule\rowcolor{bleuclair}\textbf{Hypothèse}&\textbf{Estimation}&\textbf{$p$}&\textbf{$p$ (Holm)}&\textbf{Conclusion}\\\midrule
+H1. L’offre explique la majorité des situations sans crédit&63,3~\% [57,3 ; 69,2]&$<$ 0,001&$<$ 0,001&Corroborée, selon la définition usuelle\\\addlinespace
+H2. Le risque accroît la contrainte&$-0{,}44$ [$-1{,}14$ ; 0,26]&0,230&0,691&Non corroborée\\\addlinespace
+H3. La contrainte réduit la croissance&$-0{,}004$ [$-0{,}171$ ; 0,163]&0,954&1,000&Non corroborée\\\addlinespace
+H4. Le canal indirect domine&Effet indirect 0,001 [$-0{,}09$ ; 0,16]&--&--&Non corroborée ; part non définie\\\addlinespace
+Mécanisme bancaire ($\phi<0$)&$+0{,}28$ [$-0{,}75$ ; 1,32]&0,854&1,000&Non établi\\\bottomrule\end{tabular}\source{Auteurs}\end{table}
+
+
+\partie{Discussion}
+\subsection{Pourquoi le risque bancaire n’apparaît-il pas ?}
+Le résultat contredit la prédiction du modèle. Trois explications sont possibles, et nos données ne permettent pas de les départager.
+
+La première tient au moment où agit la sélection. Le modèle décrit une banque qui examine une demande et la refuse. Or 92,5~\% des entreprises contraintes n’ont rien demandé. Leur décision répond aux garanties, aux procédures et aux taux affichés, qui changent lentement et dépendent peu du taux de créances en souffrance de l’année précédente. Le seul endroit où le risque pourrait jouer est le guichet ; c’est là que nous trouvons un indice favorable à la théorie, avec davantage de rejets.
+
+La deuxième tient à la mesure. Le taux de dégradation est un stock national. Il baisse quand une banque radie ses créances, sans que sa prudence ait changé. Au Bénin, il a été divisé par cinq entre 2015 et 2024, et la contrainte y a pourtant augmenté. Une mesure par banque serait plus proche du mécanisme.
+
+La troisième tient aux emplois alternatifs des banques. Les titres publics offrent un placement sûr, dont la part a augmenté pendant que le risque de crédit reculait. L’assainissement d’un bilan peut alors profiter aux États plutôt qu’aux PME. Le panel ne confirme cependant pas cette substitution : le taux de dégradation n’y prédit pas la croissance des titres.
+\subsection{Pourquoi la contrainte ne freine-t-elle pas l’emploi ?}
+Ce résultat s’écarte de Fowowe (2017), qui trouve un effet négatif sur 10\,888 entreprises africaines. La différence de méthode compte : il compare des entreprises, nous comparons des groupes. Si, dans chaque pays, les entreprises non contraintes gagnent des parts de marché sur les autres, l’effet existe entre entreprises et disparaît au niveau du groupe.
+
+La causalité peut aussi jouer en sens inverse. Une entreprise qui grandit a besoin de fonds, demande un crédit et se découvre contrainte. Une entreprise sans projet déclare ne pas avoir besoin de crédit. Ce mécanisme masque un effet négatif éventuel. Enfin, les entreprises se financent autrement : crédit des fournisseurs, tontines, fonds propres. Les entreprises qui ont disparu faute de crédit ne figurent pas non plus dans l’enquête.
+\subsection{Que peut-on dire de la causalité ?}
+Une relation causale suppose l’association, l’antériorité de la cause et l’absence d’explication concurrente. L’antériorité est assurée par la mesure du risque l’année précédente. L’association, elle, n’est pas établie. Le tableau~\ref{t:hill} applique à H2 les critères de Hill (1965).
+
+\begin{table}[!htb]\centering\footnotesize\caption{Critères de Hill appliqués à l’effet du risque bancaire sur la contrainte (H2)}\label{t:hill}\begin{tabular}{L{3.6cm}p{2.4cm}p{8.6cm}}\toprule\rowcolor{bleuclair}\textbf{Critère}&\textbf{Respecté ?}&\textbf{Élément}\\\midrule
+Force&Non&Effet faible, non significatif\\ Constance&Non&Signe variable selon la taille et la spécification\\ Spécificité&Non&La contrainte a de nombreuses causes déclarées\\ Temporalité&Oui&Risque mesuré l’année précédant l’enquête\\ Gradient&Non&Pas de contrainte croissante avec le risque\\ Plausibilité&Oui&Provisions, fonds propres, prudence\\ Cohérence&Partielle&Théorie favorable, travaux empiriques divergents\\ Preuve expérimentale&Non&Aucune variation exogène du risque exploitée\\ Analogie&Partielle&Effet positif ailleurs dans le monde\\\bottomrule\end{tabular}\source{Auteurs}\end{table}
+
+\subsection{Portée pour les politiques publiques}
+Le protocole posait une alternative : si la contrainte tient au risque supporté par les banques, réduire ce risque est prioritaire ; si elle tient à d’autres facteurs, diversifier les canaux l’est davantage. Nos résultats ne montrent pas que la baisse du taux de créances en souffrance suffise à desserrer la contrainte. Ils ne montrent pas non plus qu’elle soit inutile, car la stabilité des banques répond à d’autres objectifs.
+
+Les raisons déclarées indiquent où se situent les obstacles. Les garanties, les procédures et les taux expliquent à eux trois 44~\% des absences de demande. Ils relèvent de leviers distincts : fonds de garantie et sûretés mobilières, simplification des dossiers, information sur le crédit. Les petites entreprises en sont les premières concernées. Enfin, l’ampleur du dispositif de soutien reste modeste au regard des besoins : 118 milliards de FCFA à la fin de 2025, pour un encours total de 38\,732 milliards. Ces éléments sont des pistes ; aucune de ces mesures n’a été évaluée ici.
+\subsection{Limites}
+Six limites encadrent ces conclusions.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Huit pays et quatorze vagues.} La puissance est insuffisante pour un effet modeste. Ce plafond ne disparaîtra pas avec les microdonnées, puisque le risque ne varie qu’entre pays et années.
+\item \textbf{Des groupes et non des entreprises.} L’âge, l’opacité et l’expérience du dirigeant ne sont pas contrôlés. L’erreur écologique reste possible pour H3 et H4.
+\item \textbf{Un risque national.} Le taux de la banque de chaque entreprise n’est pas connu.
+\item \textbf{La catégorie « autre raison ».} Elle réunit 12~\% des entreprises sans demande, et modifie la conclusion de H1 dans la définition la plus prudente.
+\item \textbf{Des effectifs non pondérés} pour les raisons du renoncement et le probit.
+\item \textbf{Le secteur formel seulement}, et les entreprises survivantes.
+\end{enumerate}
+
+\clearpage\section*{Conclusion}\addcontentsline{toc}{section}{Conclusion}
+Les PME de l’UEMOA sont rarement privées de crédit par un refus. Elles renoncent avant de demander. Parmi les entreprises contraintes, 92,5~\% n’ont déposé aucune demande, surtout à cause des garanties, des procédures et des taux. Dans la définition usuelle, l’offre explique ainsi 63,3~\% des situations sans crédit. Les petites entreprises sont les plus touchées.
+
+Ce fait éclaire la question de départ : dans quelle mesure le risque de crédit des banques influence-t-il l’accès des PME au crédit et, par ce canal, leur croissance ? Nos données ne permettent pas d’établir une telle influence. Le taux de créances en souffrance n’est pas associé à une contrainte plus forte, et la contrainte n’est pas associée à une moindre croissance de l’emploi. Une explication possible est que la sélection se joue avant le guichet, là où l’état du portefeuille des banques pèse peu. Cette explication reste à tester, et la puissance limitée de l’étude n’exclut pas un effet modeste.
+
+L’apport est double. Sur le plan des données, l’étude réunit quatorze vagues d’enquête et quatorze années de ratios bancaires pour les huit pays, à partir de sources publiques vérifiables. Sur le plan de la méthode, elle montre que l’association entre risque et crédit bancaire dépend d’un seul pays, et qu’elle ne résiste pas à un test de placebo.
+
+Trois prolongements sont prioritaires. Le premier est l’exploitation des microdonnées, qui permettra de contrôler les caractéristiques des entreprises et d’appliquer l’appariement prévu. Le deuxième est l’usage de données par banque, afin de mesurer le risque là où la décision se prend. Le troisième est une enquête sur les entreprises qui renoncent, pour comprendre ce que recouvre la réponse « autre raison ».
+
+\clearpage\section*{Références bibliographiques}\addcontentsline{toc}{section}{Références bibliographiques}
+{\small\setstretch{1.05}\setlength{\parskip}{4pt}\everypar{\hangindent=1.2em\hangafter=1}\input{tex/biblio}}
+\clearpage\appendix
+\section*{Annexe A. Taux brut de dégradation par pays}\addcontentsline{toc}{section}{Annexe A. Taux brut de dégradation par pays}
+
+\input{tex/t_npl}
+
+\section*{Annexe B. Réponses au module crédit}\addcontentsline{toc}{section}{Annexe B. Réponses au module crédit}
+
+\input{tex/t_eff}
+
+\section*{Annexe C. Exclusion de chaque pays (H2)}\addcontentsline{toc}{section}{Annexe C. Exclusion de chaque pays (H2)}
+
+\input{tex/t_excl}
+
+\section*{Annexe D. Reproduire les résultats}\addcontentsline{toc}{section}{Annexe D. Reproduire les résultats}
+Tous les tableaux de résultats sont écrits par les programmes à partir des données. Aucun coefficient n’y est recopié à la main.
+
+\begin{table}[!htb]\centering\footnotesize\caption{Programmes et fichiers}\label{t:repro}\begin{tabular}{L{4.6cm}p{10cm}}\toprule\rowcolor{bleuclair}\textbf{Programme}&\textbf{Rôle}\\\midrule
+\texttt{src/00\_panel\_bancaire.py}&Lit le texte des annexes des rapports annuels et contrôle chaque nombre par la variation imprimée\\ \texttt{src/01\_base.py}&Assemble les quatre ensembles de données\\ \texttt{src/outils.py}&Estimateurs : REML, grappes, bootstrap sauvage, probit groupé\\ \texttt{src/02\_analyse.py}&Estimations, diagnostics, robustesse, puissance\\ \texttt{src/03\_figures.py}&Graphiques\\ \texttt{rapport/tables.py}&Tableaux du présent document\\\bottomrule\end{tabular}\source{Auteurs. Python 3.13, graines aléatoires fixées}\end{table}
+
+\end{document}

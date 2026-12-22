@@ -1,0 +1,24 @@
+\begin{table}[!htb]\centering\footnotesize\setlength{\tabcolsep}{3.6pt}
+\caption{Effet d'un point de taux de dégradation sur la part de PME contraintes (points)}\label{t:h2}
+\begin{tabular}{lrrrrrr}
+\toprule
+\rowcolor{bleuclair}\textbf{Spécification} & \textbf{Effet} & \textbf{Err.-type} & \textbf{IC à 95 \%} & \textbf{$p$ bootstrap} & \textbf{$n$} & \textbf{Grappes}\\
+\midrule
+M1. Taille & $-$0,49 & 0,28 & [$-$1,14 ; 0,16] & 0,407 & 28 & 8\\
+M2. + PIB, inflation (référence) & $-$0,44 & 0,30 & [$-$1,14 ; 0,26] & 0,230 & 28 & 8\\
+M3. + période (après 2020) & $-$0,09 & 0,19 & [$-$0,55 ; 0,37] & 0,634 & 28 & 8\\
+M4. Taille, effets fixes pays & $-$0,19 & 0,38 & [$-$1,08 ; 0,70] & 0,799 & 28 & 8\\
+M5. M4 + période & $-$0,07 & 0,27 & [$-$0,71 ; 0,56] & 0,844 & 28 & 8\\
+\midrule
+M2, petites entreprises & 0,09 & 0,32 & [$-$0,67 ; 0,85] & 0,817 & 14 & 8\\
+M2, moyennes entreprises & $-$1,19 & 0,40 & [$-$2,13 ; $-$0,26] & 0,034 & 14 & 8\\
+M2, grandes entreprises & $-$2,70 & 1,37 & [$-$6,06 ; 0,65] & 0,249 & 12 & 7\\
+\midrule
+M2, totalement contrainte & 0,38 & 0,35 & [$-$0,45 ; 1,21] & 0,483 & 28 & 8\\
+M2, sans besoin de crédit & 0,66 & 0,31 & [$-$0,06 ; 1,39] & 0,256 & 28 & 8\\
+M2, demande récente rejetée & 0,64 & 0,14 & [0,30 ; 0,97] & 0,012 & 27 & 8\\
+M2, prêt ou ligne de crédit & $-$0,71 & 0,22 & [$-$1,22 ; $-$0,19] & 0,058 & 28 & 8\\
+\bottomrule
+\end{tabular}
+\source{Auteurs. Méta-régressions à effets aléatoires (REML), erreurs-types par grappes (pays), bootstrap sauvage à poids de Webb, 9\,999 tirages}
+\end{table}

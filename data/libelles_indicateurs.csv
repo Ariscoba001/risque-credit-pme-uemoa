@@ -1,0 +1,71 @@
+,0
+fin34,Percent of firms that are fully or partially credit constrained
+fin23,Percent of firms that are fully credit constrained
+fin24,Percent of firms that are partially credit constrained
+fin15,Percent of firms with a checking or savings account
+fin14,Percent of firms with a bank loan/line of credit
+fin11,Average proportion of loans requiring collateral (%)
+bready_fin26,"[B-READY] Percent of firms reporting unfavorable rates, collateral, or procedures as main reason for not applying for loans"
+fin20,Percent of firms not needing a loan
+bready_fin27,[B-READY] Average days to receive a decision on loan application
+fin21,Percent of firms whose recent loan application was rejected
+fin12,Percent of firms using banks to finance investments
+fin1,Average proportion of investment financed internally (%)
+fin2,Average proportion of investment financed by banks (%)
+fin3,Average proportion of investment financed by supplier/customer credit (%)
+fin4,Average proportion of investment financed by equity or stock sales (%)
+fin5,Average proportion of investment financed by other financing (%)
+fin13,Percent of firms using banks to finance working capital
+fin7,Average proportion of working capital financed by banks (%)
+bready_fin28,[B-READY] Average proportion of sales paid by customers electronically
+bready_fin29,[B-READY] Average days to receive the main type of electronic payment
+bready_fin30,[B-READY] Average cost to receive main type of electronic payment (% of transaction)
+bready_fin31,[B-READY] Average proportion of payments made electronically
+bready_fin32,[B-READY] Average cost to make main type of electronic payment (% of transaction)
+fin16,Percent of firms identifying access to finance as a major or very severe constraint
+bready_fin33,[B-READY] Average perceptions index of access to finance as a constraint
+t7,Percent of firms that introduced a new product/service over last 3 years
+t7_ml,Percent of medium and large firms that introduced a new product/service over last 3 years
+bready_t7_ml,[B-READY] Percent of medium and large firms that introduced a new product/service over last 3 years
+t8,Percent of firms whose new product/service is also new to the main market
+t9,Percent of firms that introduced a process innovation over last 3 years
+t9_ml,Percent of medium and large firms that introduced a process innovation over last 3 years
+bready_t9_ml,[B-READY] Percent of medium and large firms that introduced a process innovation over last 3 years
+bready_t10,[B-READY] Percent of medium and large firms that spend on R&D in the last fiscal years
+t10,Percent of medium and large firms that spend on R&D in the last fiscal years
+bready_t11,"[B-READY] Percent of medium and large firms that introduced a new product/service and process over last 3 years, and spent on R&D over last fiscal year"
+bready_t1,[B-READY] Percent of firms with an internationally-recognized quality certification
+t4,Percent of firms using technology licensed from foreign companies*
+t5,Percent of firms having their own web site
+perf1,Average real annual sales growth (%)
+perf2,Average annual employment growth (%)
+perf3,Average real annual labor productivity growth (%)
+car3,Average proportion of private foreign ownership in a firm (%)
+car4,Average proportion of government/state ownership in a firm (%)
+perf4,Percent of firms buying fixed assets
+car6,Average proportion of a firm held by the largest owner(s) (%)
+t3,Average capacity utilization (%)*
+lform1,Percent of firms with legal status of publicly listed company
+car1,Average age of the establishment (years)
+lform2,Percent of firms with legal status of shareholding company with non-traded or privately traded shares
+car7,Percent of firms with at least 10% of foreign ownership
+car8,Percent of firms with at least 10% of government/state ownership
+lform4,Percent of firms with legal status of Partnership
+car2,Average proportion of private domestic ownership in a firm (%)
+lform3,Percent of firms with legal status of Sole Proprietorship
+lform5,Percent of firms with legal status of Limited Partnership
+obst1,Percent of firms choosing access to finance as their biggest obstacle
+obst2,Percent of firms choosing access to land as their biggest obstacle
+obst3,Percent of firms choosing business licensing and permits as their biggest obstacle
+obst4,Percent of firms choosing corruption as their biggest obstacle
+obst5,Percent of firms choosing courts as their biggest obstacle
+obst6,"Percent of firms choosing crime, theft and disorder as their biggest obstacle"
+obst7,Percent of firms choosing customs and trade regulations as their biggest obstacle
+obst8,Percent of firms choosing electricity as their biggest obstacle
+obst9,Percent of firms choosing inadequately educated workforce as their biggest obstacle
+obst10,Percent of firms choosing labor regulations as their biggest obstacle
+obst11,Percent of firms choosing political instability as their biggest obstacle
+obst12,Percent of firms choosing practices of the informal sector as their biggest obstacle
+obst13,Percent of firms choosing tax administration as their biggest obstacle
+obst14,Percent of firms choosing tax rates as their biggest obstacle
+obst15,Percent of firms choosing transportation as their biggest obstacle

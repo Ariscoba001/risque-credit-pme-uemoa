@@ -1,0 +1,16 @@
+\begin{table}[!htb]\centering\footnotesize\setlength{\tabcolsep}{3.6pt}
+\caption{Vérification des hypothèses du modèle de panel}\label{t:pdiag}
+\begin{tabular}{L{6.4cm}L{3.6cm}L{4.6cm}}
+\toprule
+\rowcolor{bleuclair}\textbf{Hypothèse et test} & \textbf{Résultat} & \textbf{Conséquence}\\
+\midrule
+Stationnarité du taux de dégradation (Fisher-ADF) & $p=0,003$ & racine unitaire rejetée pour l'ensemble du panel\\
+Stationnarité de la croissance du crédit (Fisher-ADF) & $p<0,001$ & racine unitaire rejetée\\
+Effets individuels corrélés aux régresseurs (Mundlak) & $F=14,4$ ; $p=0,002$ & effets fixes préférés aux effets aléatoires\\
+Autocorrélation d'ordre 1 des résidus & $\rho$ = $-$0,22 ; $p=0,100$ & grappes par pays\\
+Dépendance entre pays (Pesaran, CD) & $-$2,15 ; $p=0,031$ & erreurs-types de Driscoll-Kraay : 0,42, $p=0,515$\\
+Normalité des résidus (Shapiro-Wilk) & $p=0,361$ & non rejetée\\
+\bottomrule
+\end{tabular}
+\source{Auteurs}
+\end{table}

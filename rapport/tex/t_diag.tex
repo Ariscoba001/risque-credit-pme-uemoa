@@ -1,0 +1,17 @@
+\begin{table}[!htb]\centering\footnotesize\setlength{\tabcolsep}{3.6pt}
+\caption{Vérification des hypothèses des modèles linéaires de référence}\label{t:diag}
+\begin{tabular}{L{5.2cm}L{4.7cm}L{4.7cm}}
+\toprule
+\rowcolor{bleuclair}\textbf{Hypothèse et test} & \textbf{Modèle H2 (M2)} & \textbf{Modèle H3 (M2)}\\
+\midrule
+Absence de multicolinéarité (VIF $<$ 5) & taux 1,1 ; taille 1,0 ; PIB 1,5 ; inflation 1,6 & contrainte 1,8 ; taux 1,1 ; taille 1,7 ; PIB 1,6 ; inflation 1,6\\
+Forme linéaire (RESET, $p$) & 0,435 & 0,229\\
+Homoscédasticité après pondération (Breusch-Pagan, $p$) & 0,366 & 0,630\\
+Normalité des résidus (Shapiro-Wilk, $p$) & 0,251 & 0,223\\
+Observations influentes (Cook $>4/n$) & 3 (maximum : 0,35) & 3 (maximum : 0,17)\\
+Hétérogénéité entre cellules ($I^2$, \%) & 75 & 68\\
+Indépendance entre observations & non vérifiée par construction : inférence par grappes & non vérifiée par construction : inférence par grappes\\
+\bottomrule
+\end{tabular}
+\source{Auteurs. Tests appliqués aux données pondérées par l’inverse de la variance}
+\end{table}
